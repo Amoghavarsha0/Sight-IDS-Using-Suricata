@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sight IDS: Suricata Alerts</title>
+    <meta http-equiv="refresh" content="10">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #121212;
+            color: #f0f0f0;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #1e1e1e;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #333;
+        }
+        tr.low {
+            background-color: #1b2e1b;
+        }
+        tr.medium {
+            background-color: #2e2e1b;
+        }
+        tr.high {
+            background-color: #3a1b1b;
+        }
+        th {
+            background-color: #333;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <h1>Sight IDS: Suricata Alerts</h1>
+    <table>
+        <tr>
+            <th>Timestamp</th>
+            <th>Signature</th>
+            <th>Source</th>
+            <th>Destination</th>
+            <th>Threat Score</th>
+        </tr>
+        {% for alert in alerts %}
+        <tr class="{% if alert.threat_score >= 5 %}high{% elif alert.threat_score >= 3 %}medium{% else %}low{% endif %}">
+            <td>{{ alert.timestamp }}</td>
+            <td>
+                {% if alert.alert %}
+                    {{ alert.alert.signature }}
+                {% else %}
+                    —
+                {% endif %}
+            </td>
+            <td>{{ alert.src_ip }}</td>
+            <td>{{ alert.dest_ip }}</td>
+            <td>{{ alert.threat_score }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
